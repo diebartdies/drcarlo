@@ -43,6 +43,8 @@ def test_api_urls():
     """Test that API URLs are correct."""
     client = YDNSClient("user", "pass")
     assert client.API_BASE_URL == "https://ydns.io/api/v1"
+    assert "ok" in client.VALID_RESPONSES
+    assert "good" in client.VALID_RESPONSES
     print("✓ API URL test passed")
 
 

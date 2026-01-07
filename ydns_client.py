@@ -20,6 +20,7 @@ class YDNSClient:
     # YDNS API response codes
     RESPONSE_OK = "ok"
     RESPONSE_GOOD = "good"
+    VALID_RESPONSES = {"ok", "good"}
     
     def __init__(self, username, password):
         """
@@ -60,7 +61,7 @@ class YDNSClient:
             bool: True if update was successful, False otherwise
         """
         params = {'host': host}
-        if ip:
+        if ip is not None:
             params['ip'] = ip
         
         try:
@@ -73,10 +74,11 @@ class YDNSClient:
             response.raise_for_status()
             
             result = response.text.strip()
-            # YDNS API returns "ok" or "good" on successful update
-            if result == self.RESPONSE_OK or result.startswith(self.RESPONSE_GOOD):
+            # YDNS API returns "ok" or "good" (possibly with additional info) on successful update
+            result_code = result.split()[0] if result else ""
+            if result_code in self.VALID_RESPONSES or result in self.VALID_RESPONSES:
                 print(f"Successfully updated {host}")
-                if ip:
+                if ip is not None:
                     print(f"IP set to: {ip}")
                 else:
                     print("IP set to current public IP")
