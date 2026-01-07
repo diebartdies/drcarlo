@@ -17,6 +17,10 @@ class YDNSClient:
     
     API_BASE_URL = "https://ydns.io/api/v1"
     
+    # YDNS API response codes
+    RESPONSE_OK = "ok"
+    RESPONSE_GOOD = "good"
+    
     def __init__(self, username, password):
         """
         Initialize the YDNS client.
@@ -69,8 +73,8 @@ class YDNSClient:
             response.raise_for_status()
             
             result = response.text.strip()
-            # YDNS API returns "ok" on successful update
-            if result == "ok" or result.startswith("good"):
+            # YDNS API returns "ok" or "good" on successful update
+            if result == self.RESPONSE_OK or result.startswith(self.RESPONSE_GOOD):
                 print(f"Successfully updated {host}")
                 if ip:
                     print(f"IP set to: {ip}")
@@ -95,14 +99,20 @@ def load_config(config_file):
     
     Returns:
         dict: Configuration dictionary with keys: username, password, host
+        None: If file doesn't exist or is invalid
     """
     if not os.path.exists(config_file):
         return None
     
     config = configparser.ConfigParser()
-    config.read(config_file)
+    try:
+        config.read(config_file)
+    except configparser.Error as e:
+        print(f"Warning: Error parsing config file: {e}", file=sys.stderr)
+        return None
     
     if 'ydns' not in config:
+        print(f"Warning: Config file missing [ydns] section", file=sys.stderr)
         return None
     
     return {

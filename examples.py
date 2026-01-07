@@ -83,11 +83,13 @@ def example_multiple_hosts():
         "host3.ydns.io"
     ]
     
+    success_count = 0
     for host in hosts:
         print(f"Updating {host}...")
-        client.update_host(host)
+        if client.update_host(host):
+            success_count += 1
     
-    print()
+    print(f"\nSuccessfully updated {success_count}/{len(hosts)} hosts\n")
 
 
 if __name__ == "__main__":
