@@ -1,0 +1,7 @@
+[ydns]
+# Your YDNS API credentials
+username = your_username_here
+password = your_password_here
+
+# The hostname to update
+host = yourhost.ydns.io
