@@ -69,7 +69,8 @@ class YDNSClient:
             response.raise_for_status()
             
             result = response.text.strip()
-            if result == "ok":
+            # YDNS API returns "ok" on successful update
+            if result == "ok" or result.startswith("good"):
                 print(f"Successfully updated {host}")
                 if ip:
                     print(f"IP set to: {ip}")

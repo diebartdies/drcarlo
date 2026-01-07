@@ -100,6 +100,25 @@ Add to your crontab to run every 5 minutes:
 
 Create a scheduled task to run `python ydns_client.py` at your desired interval.
 
+## Programmatic Usage
+
+You can also use the YDNS client as a library in your own Python scripts. See `examples.py` for usage examples:
+
+```python
+from ydns_client import YDNSClient
+
+client = YDNSClient(username="your_username", password="your_password")
+client.update_host("yourhost.ydns.io")
+```
+
+## Testing
+
+Run the included tests to verify the client:
+
+```bash
+python3 test_ydns.py
+```
+
 ## YDNS API
 
 This client uses the YDNS API v1:
